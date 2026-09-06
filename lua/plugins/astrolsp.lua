@@ -41,6 +41,26 @@ return {
     },
     -- customize language server configuration passed to `vim.lsp.config`
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
+    tsserver = {
+      init_options = {
+        preferences = {
+          disableLineTextInReferences = true,
+          includePackageJsonAutoImports = "off",
+        },
+      },
+
+      settings = {
+        typescript = {
+          tsserver = {
+            maxSize = 4096,
+          },
+        },
+        javascript = {
+          maxSize = 4096,
+        },
+      },
+    },
+
     config = {
       -- ["*"] = { capabilities = {} }, -- modify default LSP client settings such as capabilities
       cssls = {
